@@ -1,6 +1,7 @@
 # Cinema Bot
 
 A Telegram bot that searches for movies and TV series information.
+@Smart_Cinema_info_bot
 
 ## What it does
 
