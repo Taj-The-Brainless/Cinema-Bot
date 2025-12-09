@@ -244,7 +244,7 @@ class filmInfo:
         cursor = conn.cursor()
         
         cursor.execute('''
-            SELECT title, SUM(search_count) as total
+            SELECT title, MAX(search_count) as total
             FROM movie_stats
             WHERE user_id = ?
             GROUP BY movie_id, title
@@ -284,7 +284,7 @@ class filmInfo:
         cursor = conn.cursor()
         
         cursor.execute('''
-            SELECT (CAST(year AS INTEGER) / 10) * 10 as decade, SUM(search_count) as total
+            SELECT (CAST(year AS INTEGER) / 10) * 10 as decade, MAX(search_count) as total
             FROM movie_stats
             WHERE user_id = ? AND year != 'Unknown'
             GROUP BY decade
@@ -300,7 +300,7 @@ class filmInfo:
     def format_for_telegram(self):
         """Format movie info for Telegram message"""
         text = f"*{self.title}* ({self.year})\n\n"
-        text += f"{self.description}\n\n"
+        text += f"{self.description[:200]}{'...' if len(self.description) > 200 else ''}\n\n"
         text += f"*Genre:* {self.genre}\n"
         text += f"*Rating:* {self.rating}/10\n"
         

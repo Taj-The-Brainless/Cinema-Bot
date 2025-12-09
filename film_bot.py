@@ -92,7 +92,6 @@ async def cmd_stats(message: types.Message):
         text += "*Top Decades:*\n"
         for i, item in enumerate(decades, 1):
             text += f"{i}. {item['decade']} ({item['count']}x)\n"
-    
     await message.reply(text, parse_mode="Markdown")
 
 
@@ -106,10 +105,9 @@ async def search_movie(message: types.Message):
         await message.reply(f"Movie not found: *{message.text}*", parse_mode="Markdown")
         return
     
-    # Save to database
+    
     film.save_to_db(message.from_user.id)
     
-    # Send response
     try:
         if film.poster_url:
             await message.answer_photo(
